@@ -1,29 +1,46 @@
+import unittest
+
+from main import (
+    Wallet,
+    InvalidAmountError,
+    InsufficientBalanceError
+)
 
 
-menu = """
-========== VÍ MOMO GIẢ LẬP ==========
+class TestWallet(unittest.TestCase):
 
-1. Nạp tiền vào ví
-2. Chuyển tiền
-3. Xem số dư hiện tại
-4. Thoát chương trình 
+    def test_deposit_success(self):
 
-===============================================
-"""
+        wallet = Wallet()
 
-while True:
-    print(menu)
-    choice = input("Mời bạn chọn chức năng(1-4): ")
-    match choice:
-        case "1":
-            print("Bạn chọn chức năng 1")
-        case "2":
-            print("Bạn chọn chức năng 2")
-        case "3":
-            print("Bạn chọn chức năng 3")
-        case "4":
-            print("Cảm ơn bạn đã sử dụng dịch vụ")
-            break
-        case _:
-            print("Lựa chọn không hợp lệ!Vui lòng chọn từ (1-4)")
-            
+        wallet.deposit(100000)
+
+        self.assertEqual(
+            wallet.balance,
+            100000
+        )
+
+    def test_transfer_insufficient_balance(self):
+
+        wallet = Wallet()
+
+        with self.assertRaises(
+            InsufficientBalanceError
+        ):
+            wallet.transfer(
+                "0987654321",
+                100000
+            )
+
+    def test_invalid_amount(self):
+
+        wallet = Wallet()
+
+        with self.assertRaises(
+            InvalidAmountError
+        ):
+            wallet.deposit(-1000)
+
+
+if __name__ == "__main__":
+    unittest.main()
